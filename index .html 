@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة الورق والكرتون · Paper Loop Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06251c;--bg2:#0b3d2e;--em:#2bb673;--lime:#b8e986;--kraft:#d9a441;--cream:#f6f1e7;--mut:#a9c4b6;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--cream);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.8;overflow-x:hidden}
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+html[lang=en] body{letter-spacing:.1px}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg))}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 18s ease-in-out infinite}
+.b1{width:46vmax;height:46vmax;background:#1f8a5b;top:-12vmax;right:-10vmax}
+.b2{width:38vmax;height:38vmax;background:#d9a441;opacity:.28;bottom:-10vmax;left:-8vmax;animation-delay:-6s}
+.b3{width:30vmax;height:30vmax;background:#7ccf5a;opacity:.25;top:40%;left:30%;animation-delay:-11s}
+@keyframes float{50%{transform:translate(6vmax,-5vmax) scale(1.15)}}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 85%)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:rgba(6,37,28,.6);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;display:flex;gap:8px;align-items:center}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--em),var(--kraft));display:inline-block}
+nav button{background:var(--card);color:var(--cream);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font:inherit;cursor:pointer}
+section{max-width:1080px;margin:auto;padding:12vh 6vw}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.tag{align-self:flex-start;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 16px;color:var(--lime);font-size:.9rem}
+h1{font-size:clamp(2rem,6.5vw,4rem);line-height:1.25;font-weight:800;background:linear-gradient(120deg,var(--cream),var(--lime) 60%,var(--kraft));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:clamp(1rem,2.4vw,1.25rem);max-width:640px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 26px;border-radius:99px;text-decoration:none;font-weight:600;background:linear-gradient(120deg,var(--em),#7ccf5a);color:#042017}
+.btn.o{background:none;color:var(--cream);border:1px solid var(--line)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.stat{flex:1 1 130px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:1.7rem;color:var(--kraft)}
+.stat span{color:var(--mut);font-size:.9rem}
+h2{font-size:clamp(1.5rem,4vw,2.3rem);margin-bottom:8px}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--em),var(--kraft))}
+.sub{color:var(--mut);margin-bottom:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(10px);transition:.35s}
+.card:hover{transform:translateY(-6px);border-color:var(--em)}
+.ic{font-size:1.9rem}
+.card h3{margin:6px 0 4px}
+.card p{color:var(--mut);font-size:.95rem}
+.vs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.vs .card:first-child{border-color:rgba(217,164,65,.5)}
+.vs .card:last-child{border-color:rgba(43,182,115,.6)}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#042017;background:linear-gradient(135deg,var(--lime),var(--kraft))}
+.step h3{margin-bottom:2px}.step p{color:var(--mut);font-size:.95rem}
+.map{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:10px;backdrop-filter:blur(10px)}
+.map svg{width:100%;height:auto;display:block}
+.flow{stroke:var(--lime);stroke-width:2;fill:none;stroke-dasharray:6 8;animation:dash 1.6s linear infinite;opacity:.8}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.node{fill:rgba(255,255,255,.08);stroke:var(--em);stroke-width:1.5}
+.core{fill:url(#g);stroke:none}
+.pulse{fill:none;stroke:var(--lime);transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-out infinite}
+@keyframes pulse{from{opacity:.8;transform:scale(.8)}to{opacity:0;transform:scale(1.9)}}
+.map text{fill:var(--cream);font-family:'Cairo',sans-serif;font-size:14px;text-anchor:middle}
+.road{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.road .card:last-child{border-style:dashed}
+.who{text-align:center}
+.who .av{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--em),var(--kraft));display:grid;place-items:center;font-size:2rem}
+.who p{color:var(--mut)}
+.ph{display:inline-block;margin-top:6px;border:1px dashed var(--kraft);color:var(--kraft);border-radius:10px;padding:2px 14px}
+footer{text-align:center;color:var(--mut);padding:30px 6vw 50px;font-size:.9rem}
+.rv{opacity:0;transform:translateY(28px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.blob,.flow,.pulse{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div></div>
+
+<nav>
+  <div class="logo"><i></i><span class="ar">حلقة الورق</span><span class="en">Paper Loop</span></div>
+  <button id="lang" type="button">EN / عربي</button>
+</nav>
+
+<section class="hero">
+  <div class="tag"><span class="ar">نسخة تجريبية MVP V1.0 · ولاية الأغواط</span><span class="en">MVP V1.0 · Laghouat Province</span></div>
+  <h1><span class="ar">نحوّل مخلفات الورق والكرتون إلى قيمة اقتصادية</span><span class="en">Turning paper and cardboard waste into economic value</span></h1>
+  <p class="lead"><span class="ar">منصة رقمية B2B تربط المؤسسات المنتجة للمخلفات بمصانع الرسكلة، وتنظّم اللوجستيك وتوثّق كل صفقة.</span><span class="en">A B2B digital platform connecting waste-producing organizations with recycling plants, organizing logistics and documenting every deal.</span></p>
+  <div class="cta"><a class="btn" href="#map"><span class="ar">اكتشف المنظومة</span><span class="en">Explore the ecosystem</span></a><a class="btn o" href="#flow"><span class="ar">كيف تعمل؟</span><span class="en">How it works</span></a></div>
+  <div class="stats">
+    <div class="stat"><b>10%</b><span class="ar">عمولة لكل صفقة مكتملة</span><span class="en">commission per completed deal</span></div>
+    <div class="stat"><b>B2B</b><span class="ar">نموذج رقمي خفيف</span><span class="en">lightweight digital model</span></div>
+    <div class="stat"><b>PWA</b><span class="ar">ويب + تطبيق قابل للتثبيت</span><span class="en">web + installable app</span></div>
+  </div>
+</section>
+
+<section class="rv">
+  <h2><span class="ar">الإشكالية والحل</span><span class="en">Problem and solution</span></h2>
+  <p class="sub"><span class="ar">فجوة في الربط بين من يملك المخلفات ومن يحتاجها.</span><span class="en">A gap between those who hold the waste and those who need it.</span></p>
+  <div class="vs">
+    <div class="card"><div class="ic">📦</div><h3><span class="ar">الإشكالية</span><span class="en">The problem</span></h3><p><span class="ar">تتراكم كميات مستمرة من الورق والكرتون داخل المؤسسات، بينما تحتاج مصانع الرسكلة إلى مواد أولية منتظمة ومصنّفة. غياب قناة رقمية موحدة يضعف الربط والتتبع والتنسيق اللوجستي.</span><span class="en">Organizations accumulate paper and cardboard continuously, while recyclers need regular, sorted raw material. Without a unified digital channel, matching, tracking and logistics coordination suffer.</span></p></div>
+    <div class="card"><div class="ic">♻️</div><h3><span class="ar">الحل</span><span class="en">The solution</span></h3><p><span class="ar">منصة توحّد العرض والطلب، وتُسهّل جدولة الاستلام والنقل، وتوثّق المعاملات، وتمنح المؤسسات قيمة مضافة عبر تتبع مساهمتها البيئية.</span><span class="en">A platform that unifies supply and demand, simplifies pickup and transport scheduling, documents transactions and gives organizations added value by tracking their environmental contribution.</span></p></div>
+  </div>
+</section>
+
+<section id="flow" class="rv">
+  <h2><span class="ar">مسار الصفقة خطوة بخطوة</span><span class="en">The deal workflow</span></h2>
+  <p class="sub"><span class="ar">أربع خطوات واضحة من العرض إلى التسوية.</span><span class="en">Four clear steps from listing to settlement.</span></p>
+  <div class="steps">
+    <div class="step"><div><h3><span class="ar">إنشاء العرض أو الطلب</span><span class="en">Create an offer or request</span></h3><p><span class="ar">يسجّل المورّد الكمية والنوع والحالة والموقع، أو يحدد المشتري حاجته.</span><span class="en">Suppliers list quantity, type, condition and location; buyers state their need.</span></p></div></div>
+    <div class="step"><div><h3><span class="ar">المطابقة والتنسيق</span><span class="en">Matching and coordination</span></h3><p><span class="ar">تربط المنصة العرض بالطلب المناسب وتنسّق الكمية والتسعير والموعد.</span><span class="en">The platform pairs supply with demand and coordinates quantity, price and timing.</span></p></div></div>
+    <div class="step"><div><h3><span class="ar">التنفيذ اللوجستي والتحقق</span><span class="en">Logistics and verification</span></h3><p><span class="ar">نقل المادة من المورّد إلى المشتري وتأكيد الاستلام الفعلي.</span><span class="en">Material is moved from supplier to buyer and receipt is confirmed.</span></p></div></div>
+    <div class="step"><div><h3><span class="ar">التسوية واحتساب العمولة</span><span class="en">Settlement and commission</span></h3><p><span class="ar">تُحتسب عمولة 10% وتُوثّق الصفقة في سجل المنصة.</span><span class="en">A 10% commission is calculated and the deal is recorded in the platform ledger.</span></p></div></div>
+  </div>
+</section>
+
+<section id="map" class="rv">
+  <h2><span class="ar">خريطة المنظومة</span><span class="en">Ecosystem map</span></h2>
+  <p class="sub"><span class="ar">تدفّق المادة والمعلومة بين الأطراف الأربعة.</span><span class="en">Flow of material and information between the four parties.</span></p>
+  <div class="map">
+    <svg viewBox="0 0 700 420" role="img" aria-label="Ecosystem map">
+      <defs><radialGradient id="g"><stop offset="0" stop-color="#b8e986"/><stop offset="1" stop-color="#2bb673"/></radialGradient></defs>
+      <path class="flow" d="M150 105 Q250 130 300 185"/>
+      <path class="flow" d="M550 105 Q450 130 400 185"/>
+      <path class="flow" d="M150 315 Q250 290 300 235"/>
+      <path class="flow" d="M550 315 Q450 290 400 235"/>
+      <circle class="pulse" cx="350" cy="210" r="52"/><circle class="pulse" cx="350" cy="210" r="52" style="animation-delay:1.5s"/>
+      <circle class="core" cx="350" cy="210" r="54"/>
+      <text x="350" y="206" style="fill:#042017;font-weight:800"><tspan class="ar">المنصة</tspan><tspan class="en">Platform</tspan></text>
+      <text x="350" y="226" style="fill:#042017;font-size:11px"><tspan class="ar">10% عمولة</tspan><tspan class="en">10% fee</tspan></text>
+      <circle class="node" cx="110" cy="85" r="52"/><text x="110" y="80">🏭</text><text x="110" y="100"><tspan class="ar">المورّدون</tspan><tspan class="en">Suppliers</tspan></text>
+      <circle class="node" cx="590" cy="85" r="52"/><text x="590" y="80">♻️</text><text x="590" y="100"><tspan class="ar">المشترون</tspan><tspan class="en">Recyclers</tspan></text>
+      <circle class="node" cx="110" cy="335" r="52"/><text x="110" y="330">🚚</text><text x="110" y="350"><tspan class="ar">اللوجستيك</tspan><tspan class="en">Logistics</tspan></text>
+      <circle class="node" cx="590" cy="335" r="52"/><text x="590" y="330">📊</text><text x="590" y="350"><tspan class="ar">التوثيق</tspan><tspan class="en">Reports</tspan></text>
+    </svg>
+  </div>
+</section>
+
+<section class="rv">
+  <h2><span class="ar">القيمة المضافة</span><span class="en">Value for both sides</span></h2>
+  <p class="sub"><span class="ar">منفعة اقتصادية وبيئية لكل طرف.</span><span class="en">Economic and environmental benefit for each party.</span></p>
+  <div class="grid">
+    <div class="card"><div class="ic">💰</div><h3><span class="ar">للمورّدين</span><span class="en">For suppliers</span></h3><p><span class="ar">تحويل الفائض من عبء تشغيلي إلى قيمة اقتصادية مع توثيق الأثر البيئي.</span><span class="en">Turn surplus from an operational burden into revenue, with documented environmental impact.</span></p></div>
+    <div class="card"><div class="ic">🏗️</div><h3><span class="ar">للمشترين</span><span class="en">For buyers</span></h3><p><span class="ar">مصدر منظم للمواد الأولية وتنسيق أسهل بدل البحث العشوائي.</span><span class="en">An organized raw-material source and easier coordination instead of random searching.</span></p></div>
+    <div class="card"><div class="ic">📈</div><h3><span class="ar">للتسويق والنمو</span><span class="en">For growth</span></h3><p><span class="ar">نموذج قابل للتوسع في سلاسل الإمداد والرسكلة، وليس مجرد منصة إعلانات.</span><span class="en">A scalable model in supply chains and recycling, not just another classifieds platform.</span></p></div>
+  </div>
+</section>
+
+<section class="rv">
+  <h2><span class="ar">خارطة التطوير</span><span class="en">Roadmap</span></h2>
+  <p class="sub"><span class="ar">نبدأ صغيرًا ونتوسع بناءً على التغذية الراجعة.</span><span class="en">Start small, scale on feedback.</span></p>
+  <div class="road">
+    <div class="card"><h3>V1.0</h3><p><span class="ar">ورق وكرتون في ولاية الأغواط، فريق داخلي، اختبار السوق وقياس الأداء.</span><span class="en">Paper and cardboard in Laghouat, in-house team, market testing and performance measurement.</span></p></div>
+    <div class="card"><h3>V2.0</h3><p><span class="ar">خصائص جديدة، توسّع جغرافي، ودفع إلكتروني عبر مزوّد معتمد وإطار قانوني.</span><span class="en">New features, geographic expansion and online payment via an authorized provider.</span></p></div>
+  </div>
+</section>
+
+<section class="rv who">
+  <div class="av">🎓</div>
+  <h2 style="display:inline-block"><span class="ar">مشروع طلابي قيد التطوير</span><span class="en">A student project in development</span></h2>
+  <p><span class="ar">تحت إشراف الدكتور حمزة محجوبي · تخصص التسويق</span><span class="en">Supervised by Dr. Hamza Mahjoubi · Marketing</span></p>
+  <p class="ph"><span class="ar">[ اسمك الكامل · الجامعة · البريد ]</span><span class="en">[ Your full name · University · Email ]</span></p>
+</section>
+
+<footer><span class="ar">فكرة مشروع قيد التطوير للتسجيل في الحاضنة · © 2026</span><span class="en">A concept being developed for incubator registration · © 2026</span></footer>
+
+<script>
+var h=document.documentElement;
+document.getElementById('lang').onclick=function(){var ar=h.lang==='ar';h.lang=ar?'en':'ar';h.dir=ar?'ltr':'rtl';};
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+</script>
+</body>
+</html>
